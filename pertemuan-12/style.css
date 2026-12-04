@@ -1,0 +1,420 @@
+
+* {
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    margin: 0;
+    padding: 12px;
+    font-family: Arial, sans-serif;
+    color: #111827;
+    background-color: #eef2f7;
+}
+
+/* HEADER */
+header {
+    background-color: #003366;
+    color: #ffffff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #00264d;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* NAVIGASI */
+#navMenu {
+    display: none;
+}
+
+#navMenu.nav-open {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+}
+
+.nav-toggle {
+    display: block;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* LAYOUT UTAMA */
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+section {
+    width: 100%;
+}
+
+/* BAGIAN HOME */
+#home {
+    background-color: #ffffff;
+    border: 1px solid #d0d7de;
+    padding: 20px;
+    margin: 0;
+}
+
+#home h2 {
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 6px;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+#home p {
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
+
+#home img {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+}
+
+/* BAGIAN TENTANG */
+#about {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 20px;
+    margin: 0;
+}
+
+#about h2 {
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 6px;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+#about h3 {
+    color: #1f4e78;
+    margin-bottom: 6px;
+}
+
+#about p {
+    margin: 6px 0;
+    padding: 6px 0;
+    border-bottom: 1px solid #e6e6e6;
+    line-height: 1.5;
+}
+
+#about ol {
+    color: #333333;
+    margin: 8px 0;
+    padding: 8px 24px;
+    border: 1px solid #e6e6e6;
+}
+
+/* BAGIAN KONTAK */
+#contact {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 20px;
+    margin: 0;
+}
+
+#contact h2 {
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 6px;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    margin: 12px 0;
+}
+
+#contact label {
+    color: #1f2937;
+    font-weight: bold;
+}
+
+.input-form {
+    width: 100%;
+    max-width: 100%;
+    background-color: #ffffff;
+    color: #111827;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    padding: 8px;
+    margin: 4px 0;
+    border: 1px solid #94a3b8;
+}
+
+#contact textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#contact button {
+    cursor: pointer;
+    background-color: #003366;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 8px 14px;
+    margin: 8px 6px 0 0;
+    border: 1px solid #003366;
+}
+
+/* PESAN HASIL PENGIRIMAN P12 */
+.submission-result {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border: 2px solid #003366;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.submission-result h3 {
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.submission-result p {
+    margin: 12px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.status-pesan {
+    display: inline-block;
+    background: #d1fae5;
+    color: #065f46;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.status-pesan.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* TAMPILAN ISI PESAN */
+.pesan-diterima {
+    background: #eef6ff;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #003366;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* DATA KONTAK DARI DATABASE */
+.data-kontak {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border: 2px solid #003366;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.data-kontak h3 {
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.kontak-item {
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #f8fafc;
+    border-left: 5px solid #003366;
+    border-radius: 8px;
+}
+
+.kontak-item p {
+    margin: 10px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.kontak-item strong {
+    color: #003366;
+}
+
+.jumlah-data {
+    display: inline-block;
+    padding: 8px 14px;
+    margin-bottom: 20px;
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.data-kosong {
+    padding: 18px;
+    background: #fff7ed;
+    color: #9a3412;
+    border-left: 5px solid #f97316;
+    border-radius: 8px;
+}
+
+/* FEEDBACK FORM */
+.form-feedback-error {
+    color: #c62828;
+}
+
+.form-feedback-success {
+    color: #2e7d32;
+}
+
+/* FOOTER */
+footer {
+    background-color: #003366;
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 20px;
+    margin-top: 20px;
+    border: 1px solid #00264d;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* LAYOUT UNTUK LAYAR LEBAR */
+@media (min-width: 768px) {
+    .nav-toggle {
+        margin-top: 16px;
+    }
+
+    nav ul {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px;
+    }
+
+    main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #contact {
+        grid-column: 1 / -1;
+    }
+
+    #navMenu {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .nav-toggle {
+        display: none;
+    }
+}
+
+
+/* P12: pesan validasi dan hasil penyimpanan database */
+.form-feedback {
+    margin: 8px 0;
+}
+.form-feedback-error {
+    padding: 12px 16px;
+    margin: 16px 0;
+    color: #991b1b;
+    background-color: #fee2e2;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+}
+.form-feedback-success {
+    padding: 12px 16px;
+    margin: 16px 0;
+    color: #166534;
+    background-color: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+}
+
+/* Tampilan daftar data kontak mengikuti gaya sederhana P11. */
+.data-kontak {
+    margin-top: 24px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #d0d7de;
+}
+.data-kontak h3 {
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 6px;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+.jumlah-data {
+    margin: 8px 0 16px;
+    color: #333333;
+    font-weight: bold;
+}
+.kontak-item {
+    padding: 12px 14px;
+    margin: 12px 0;
+    background-color: #f8fafc;
+    border: 1px solid #d0d7de;
+}
+.kontak-item p {
+    margin: 6px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.kontak-item strong {
+    color: #003366;
+}
+.pesan-diterima {
+    padding: 8px 10px;
+    background-color: #eef2f7;
+    border-left: 3px solid #003366;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.data-kosong {
+    padding: 12px;
+    background-color: #f8fafc;
+    border: 1px solid #d0d7de;
+}

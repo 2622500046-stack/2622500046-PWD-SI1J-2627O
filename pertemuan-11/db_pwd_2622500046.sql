@@ -31,7 +31,7 @@ CREATE TABLE `tbl_kontak_2622500046` (
   `id` int NOT NULL,
   `nama` varchar(50) NOT NULL,
   `email` varchar(255) NOT NULL,
-  `smester` tinyint NOT NULL,
+  `semester` tinyint NOT NULL,
   `tanggal` date NOT NULL,
   `jenis_pesan` varchar(20) NOT NULL,
   `minat` varchar(50) NOT NULL,
