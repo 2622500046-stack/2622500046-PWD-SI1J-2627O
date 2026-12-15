@@ -69,6 +69,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $errors = $_SESSION["form_errors"] ?? [];
     $statusValidasi = $_SESSION["status_validasi"] ?? "";
     $oldInput = $_SESSION["old_input"] ?? [];
+    $_SESSION["old_input"] = $oldInput;
+
     // P14
     $blokirForm = $_SESSION["blokir_form"] ?? false;
     // Menghapus data sementara agar hanya ditampilkan satu kali.
