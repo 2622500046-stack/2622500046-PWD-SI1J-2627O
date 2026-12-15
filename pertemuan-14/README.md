@@ -388,3 +388,14 @@ pesan, minat, program studi, dan pesan.
 **Status pemeriksaan:** [Sesuai/Belum sesuai]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+## I.3 Penentuan Sumber Nilai Formulir
+**Hasil pemeriksaan kode:**
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input:
+[Sesuai/Belum sesuai]
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: [Sesuai/Belum sesuai]
+- `$minatForm` menggunakan sumber nilai yang sesuai: [Sesuai/Belum sesuai]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual terhadap penentuan sumber nilai formulir.]
+**Status pemeriksaan:** [Sesuai/Belum sesuai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]

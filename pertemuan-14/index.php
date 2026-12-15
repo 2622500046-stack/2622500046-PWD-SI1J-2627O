@@ -104,7 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["old_input"]);
-      
+
      // Mengambil data teks dari formulir tambah maupun edit
      $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
      $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
@@ -113,6 +113,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
      $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
      $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
      $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
+
+     // P14: Modif penentuan sumber nilai awal formulir.
+     $nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
+     // P14: Modif mengubah data minat dari database menjadi larik.
+     $minatForm = ($recordDitemukan && !$hasOldInput)
+     ? array_map("trim", explode(",", $dataEdit["minat"]))
+     : ($oldInput["minat"] ?? []);
    
     // Mengambil data checkbox.
     $minatInput = $_POST["minat"] ?? [];
