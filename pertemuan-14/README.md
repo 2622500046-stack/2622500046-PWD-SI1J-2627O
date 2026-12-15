@@ -1,1 +1,135 @@
-# pertemuan-14
+# PWD – Pertemuan 14 (UPDATE II)
+## Identitas Pengembangan
+- Mata kuliah: Pemrograman Web Dasar
+- Pertemuan: 14
+- Topik: CRUD – UPDATE II: Validasi dan Penyimpanan Perubahan Data
+- Direktori pengembangan: `pertemuan - 14/`
+- Baseline: Kode final P13
+## Ruang Lingkup P14
+Pengembangan P14 melanjutkan aplikasi P13 dengan menambahkan proses validasi dan penyimpanan
+perubahan data melalui operasi UPDATE pada tabel `tbl_kontak_nim`.
+Ruang lingkup pengembangan meliputi:
+1. Pemrosesan formulir edit menggunakan metode POST.
+2. Validasi primary key dan data masukan di sisi peladen.
+3. Normalisasi masukan sebelum penyimpanan.
+4. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+5. Penerapan PRG dan flash message berbasis session.
+6. Pemertahanan nilai masukan ketika validasi atau UPDATE tidak berhasil.
+7. Pengujian UPDATE dan verifikasi hasil melalui READ.
+8. Dokumentasi dan pengelolaan perkembangan kode menggunakan Git/GitHub.
+Operasi CREATE dan READ dari P13 tetap dipertahankan. Operasi DELETE tidak termasuk dalam pembahasan
+P14.
+## Catatan Tahapan Pengembangan
+**Tahap A – Pendahuluan**
+- Posisi P14: Melanjutkan proses UPDATE dari pemilihan data dan formulir edit pada P13.
+- Fokus pengembangan: Validasi dan penyimpanan perubahan data.
+- Status: Ruang lingkup pengembangan telah dipahami.
+- Perubahan kode: Belum dilakukan pada tahap ini.
+## B.1 Pemeriksaan Artefak P13
+- Direktori sumber: `pertemuan - 13/`
+- Status aplikasi: [Dapat dijalankan/Tidak dapat dijalankan]
+- Tampilan profil dan navigasi: [Berfungsi/Tidak berfungsi]
+- Fitur READ: [Data berhasil ditampilkan/Tidak berhasil ditampilkan]
+- Formulir edit: [Data record berhasil ditampilkan/Tidak berhasil ditampilkan]
+- Fitur CREATE: [Berhasil/Tidak berhasil]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual aplikasi P13, termasuk kondisi daftar data, formulir edit, dan
+formulir tambah.]
+**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Lokasi direktori proyek:**
+`C: \ laragon \ www\ pwd\ [direktori - proyek] \ pertemuan - 14 \ `
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: [Tersedia/Tidak tersedia]
+- `fungsi.php`: [Tersedia/Tidak tersedia]
+- `koneksi.php`: [Tersedia/Tidak tersedia]
+- `script.js`: [Tersedia /Tidak tersedia]
+- `style.css`: [Tersedia/Tidak tersedia]
+- `README.md`: [Tersedia/Tidak tersedia]
+- `database p13.sql`: [Tersedia/Tidak tersedia]
+- Direktori `img/` dan berkas `foto - profil.jpg`: [Tersedia/Tidak tersedia]
+**Hasil pemeriksaan layanan:**
+- Apache: [Berjalan/Tidak berjalan]
+- MySQL: [Berjalan/Tidak berjalan]
+**Alamat aplikasi P14:**
+`http://localhost/pwd/[direktori - proyek]/pertemuan - 14/`
+**Hasil pengujian aplikasi:**
+- Halaman utama: [Dapat diakses/Tidak dapat diakses]
+- Tampilan profil dan navigasi: [Sesuai/Tidak sesuai]
+- Penyajian data kontak: [Data berhasil ditampilkan/Data tidak berhasil ditampilkan]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual struktur direktori, layanan, dan akses aplikasi.]
+**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_nim`
+- Nama tabel: `tbl_kontak_nim`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: [Ya/Tidak]
+- Jumlah record saat pemeriksaan: [Isi jumlah aktual]
+- Record yang tersedia untuk pengujian: [Isi ID aktual]
+**Hasil pemeriksaan:**
+- Basis data tersedia: [Ya/Tidak]
+- Tabel kontak tersedia: [Ya/Tidak]
+- Struktur atribut sesuai: [Ya/Tidak]
+- Primary key dan `AUTO_INCREMENT` sesuai: [Ya/Tidak]
+- Record kontak tersedia : [Ya/Tidak]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual basis data, struktur tabel, dan record yang tersedia.]
+**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+Materi yang telah dipelajari:
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post - Redirect - Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+**Hasil pemahaman:**
+[Tuliskan ringkasan pemahaman mengenai alur UPDATE P14 dan hubungan setiap tahap pemrosesan.]
+**Status pembelajaran:** [Selesai/Belum selesai]
+**Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur
+pengembangan P14.
+## D.1 Pemeriksaan Struktur Formulir Edit
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: [Ditemukan /Tidak ditemukan]
+- Data lama pada formulir edit: [Ditampilkan/Tidak ditampilkan]
+- Tombol formulir tambah: [Tersedia/Tidak tersedia]
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan struktur formulir pada  mode tambah dan edit.]
+**Status pemeriksaan:** [Selesai/Belum selesai]
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: [Sudah dihapus/Belum dihapus]
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kode setelah atribut pencegah pengiriman dihapus.]
+**Status:** [Selesai/Belum selesai]
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan
+pada tahap berikutnya.
+## D.3 Menambahkan Aksi Formulir dan Primary Key
+- Berkas: `index.php`
+- Lokasi penambahan: Setelah elemen pembuka `<form>` dan sebelum `form - feedback`.
+- Input tersembunyi `aksi`: [Sudah ditambahkan/Belum ditambahkan]
+- Input tersembunyi `id` pada mode edit: [Sudah ditambahkan/Belum ditambahkan]
+**Hasil pemeriksaan formulir edit:**
+- Nilai `aksi`: [update/Tidak sesuai]
+- Nilai `id`: [Isi ID record yang diperiksa]
+**Hasil pemeriksaan formulir tambah:**
+- Nilai `aksi`: [tambah/Tidak sesuai]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[ Tuliskan kendala yang ditemukan atau "Tidak ada".]
