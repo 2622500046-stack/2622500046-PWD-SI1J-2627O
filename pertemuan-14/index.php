@@ -164,6 +164,7 @@ $oldInput = [
     $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
     ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
     }
+    $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
         // Normalisasi pilihan checkbox menjadi satu teks.
         $minat = implode(", ", $minatValid);
 
