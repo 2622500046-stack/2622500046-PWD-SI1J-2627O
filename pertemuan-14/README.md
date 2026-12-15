@@ -300,3 +300,17 @@ pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:**
 [Tuliskan hasil pemeriksaan struktur eksekusi dan penanganan hasil UPDATE.]
 **Status:** [Selesai/Belum selesai]
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+**Hasil pemeriksaan kode:**
+- Record tidak ditemukan atau tidak dapat diperiksa: [Ditangani/Belum ditangani]
+- Kueri UPDATE gagal disiapkan: [Ditangani/Belum ditangani]
+- Eksekusi UPDATE gagal: [Ditangani/Belum ditangani]
+- Eksekusi UPDATE berhasil: [Ditangani/Belum ditangani]
+- Nilai masukan dipertahankan ketika gagal: [Ya/Tidak]
+- Statement ditutup: [Ya/Tidak]
+- Kode CREATE P13 tetap dipertahankan: [Ya/Tidak]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual struktur cabang UPDATE dan CREATE.]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]

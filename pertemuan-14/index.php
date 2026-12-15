@@ -139,23 +139,30 @@ $oldInput = [
 ];
 
     if (count($errors) > 0) {
+    // Menyimpan pesan kesalahan dan input lama ke session.
     $_SESSION["form_errors"] = $errors;
     $_SESSION["old_input"] = $oldInput;
     unset($_SESSION["status_validasi"]);
     } elseif ($aksiForm === "update") {
+    // Proses UPDATE dikembangkan pada bagian G.
     // Memastikan primary key valid benar-benar menunjuk record yang ada.
     $sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?";
     $stmtCek = mysqli_prepare($koneksi, $sqlCek);
     $recordAda = false;
+
     if ($stmtCek) {
     mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
+
     if (mysqli_stmt_execute($stmtCek)) {
     $hasilCek = mysqli_stmt_get_result($stmtCek);
     $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
+
     if ($hasilCek) mysqli_free_result($hasilCek);
      }
+
     mysqli_stmt_close($stmtCek);
     }
+
     if (!$recordAda) {
     $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
     $_SESSION["old_input"] = $oldInput;
@@ -179,9 +186,7 @@ $oldInput = [
         $pesan,
         $idUpdate
         );
-        }
-        if ($stmtUpdate) {
-        …
+        
         if (mysqli_stmt_execute($stmtUpdate)) {
         $_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
         unset($_SESSION["form_errors"], $_SESSION["old_input"]);
@@ -189,7 +194,15 @@ $oldInput = [
         $_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
         $_SESSION["old_input"] = $oldInput;
         }
+
         mysqli_stmt_close($stmtUpdate);
+        } else {
+        $_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+        $_SESSION["old_input"] = $oldInput;
+        }
+        } else {
+        // Proses CREATE tetap dipertahankan.
+        // Kode INSERT dari baseline P14 tetap berada di sini.
         }
         // Normalisasi pilihan checkbox menjadi satu teks.
         $minat = implode(", ", $minatValid);
