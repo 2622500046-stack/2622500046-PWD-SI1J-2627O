@@ -63,6 +63,9 @@ if (isset($_GET["id"])) {
 // =====================================================
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // Pemrosesan formulir
+    }
+
     // P14
     $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
     $idUpdate = null;
@@ -85,24 +88,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
      exit;
      }
      }
-    // Kode pengambilan dan pemrosesan data formulir dilanjutkan pada bagian F.
-}
+     // Mengambil data teks dari formulir tambah maupun edit
+     $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+     $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+     $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+     $tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+     $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+     $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+     $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
    
-    // Checkbox harus berupa array dan hanya menerima HTML/CSS.
+    // Mengambil data checkbox.
     $minatInput = $_POST["minat"] ?? [];
     $minatValid = [];
     if (is_array($minatInput)) {
-        foreach ($minatInput as $pilihan) {
-            if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
-                if (!in_array($pilihan, $minatValid, true)) {
-                    $minatValid[] = $pilihan;
-                }
-            }
-        }
+    foreach ($minatInput as $pilihan) {
+    if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+    $minatValid[] = $pilihan;
     }
-
-    $errors = [];
-
+    }
+   }
+    // Validasi nama.
     if (strlen($nama) < 3 || strlen($nama) > 50) {
         $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
     }
