@@ -107,6 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
     }
    }
+   $minatValid = array_values(array_unique($minatValid));
     // Validasi nama.
     if (strlen($nama) < 3 || strlen($nama) > 50) {
         $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
