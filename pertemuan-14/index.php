@@ -207,46 +207,23 @@ $oldInput = [
         // Normalisasi pilihan checkbox menjadi satu teks.
         $minat = implode(", ", $minatValid);
 
-        $sqlInsert = "INSERT INTO tbl_kontak_2622500046
-            (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-
-        $stmt = mysqli_prepare($koneksi, $sqlInsert);
-
-        if ($stmt) {
-            mysqli_stmt_bind_param(
-                $stmt,
-                "ssisssss",
-                $nama,
-                $email, // Pros
-                $semesterValid,
-                $tanggal,   
-                $jenisPesan,
-                $minat,
-                $prodi,
-                $pesan
-            );
-
-            if (mysqli_stmt_execute($stmt)) {
-                $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
-                unset($_SESSION["form_errors"], $_SESSION["old_input"]);
-            } else {
-                $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
-                $_SESSION["old_input"] = $oldInput;
-                unset($_SESSION["status_validasi"]);
-            }
-            mysqli_stmt_close($stmt);
-        } else {
-            $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
-            $_SESSION["old_input"] = $oldInput;
-            unset($_SESSION["status_validasi"]);
-        }
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+     …
+    if (count($errors) > 0) {
+    …
+    } elseif ($aksiForm === "update") {
+    …
+    } else {
+    …
     }
-
-    // Post-Redirect-Get: browser diarahkan kembali ke halaman GET.
-    header("Location: index.php#contact");
+    // P14: PRG; pertahankan konteks edit jika proses UPDATE gagal.
+    $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+    $tujuan = $updateGagal
+    ? "index.php?id=" . $idUpdate . "#contact"
+    : "index.php#contact";
+    header("Location: " . $tujuan);
     exit;
-}
+    }
 
 // Flash message dan old input hanya ditampilkan sekali setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
