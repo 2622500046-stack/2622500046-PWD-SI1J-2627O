@@ -69,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $errors = $_SESSION["form_errors"] ?? [];
     $statusValidasi = $_SESSION["status_validasi"] ?? "";
     $oldInput = $_SESSION["old_input"] ?? [];
-    $_SESSION["old_input"] = $oldInput;
+    $hasOldInput = isset($_SESSION["old_input"]);
 
     // P14
     $blokirForm = $_SESSION["blokir_form"] ?? false;
@@ -101,6 +101,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
      exit;
      }
      }
+
+      $_SESSION["old_input"] = $oldInput;
+      unset($_SESSION["old_input"]);
+      
      // Mengambil data teks dari formulir tambah maupun edit
      $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
      $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
