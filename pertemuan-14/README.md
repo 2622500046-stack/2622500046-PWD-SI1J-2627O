@@ -355,3 +355,14 @@ pesan, minat, program studi, dan pesan.
 - Pesan keberhasilan: [Tersedia/Belum tersedia]
 - Posisi pesan: [Sebelum formulir/Salah posisi]
 **Status:** [Selesai/Belum selesai]
+## H.5 Pengelolaan Flash Message dan Session
+**Hasil pemeriksaan aktual:**
+- Pengambilan `form_errors`: [Sesuai/Belum sesuai]
+- Pengambilan `status_validasi`: [Sesuai/Belum sesuai]
+- Pengambilan `old_input`: [Sesuai/Belum sesuai]
+- Pemeriksaan `hasOldInput`: [Sesuai/Belum sesuai]
+- Pengambilan `blokir_form`: [Sesuai/Belum sesuai]
+- Penghapusan session setelah diambil: [Sesuai/Belum sesuai]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]

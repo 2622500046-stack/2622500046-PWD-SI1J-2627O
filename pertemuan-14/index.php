@@ -65,7 +65,18 @@ $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Pemrosesan formulir
     }
-
+    // P12: Mengambil pesan sementara dari session setelah redirect.
+    $errors = $_SESSION["form_errors"] ?? [];
+    $statusValidasi = $_SESSION["status_validasi"] ?? "";
+    $oldInput = $_SESSION["old_input"] ?? [];
+    // P14
+    $blokirForm = $_SESSION["blokir_form"] ?? false;
+    // Menghapus data sementara agar hanya ditampilkan satu kali.
+    unset($_SESSION["form_errors"]);
+    unset($_SESSION["status_validasi"]);
+    unset($_SESSION["old_input"]);
+    // P14
+    unset($_SESSION["blokir_form"]);
     // P14
     $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
     $idUpdate = null;
@@ -218,6 +229,7 @@ $oldInput = [
     }
     // P14: PRG; pertahankan konteks edit jika proses UPDATE gagal.
     $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+    
     $tujuan = $updateGagal
     ? "index.php?id=" . $idUpdate . "#contact"
     : "index.php#contact";
@@ -390,7 +402,9 @@ $jumlahKontak = count($dataKontak);
                 <?php endforeach; ?>
             </ul>
         <?php elseif ($statusValidasi !== ""): ?>
-            <p class="form-feedback-success"><?= bersihkan($statusValidasi); ?></p>
+            <p class="form-feedback-success">
+            <?= bersihkan($statusValidasi); ?>
+        </p>
         <?php endif; ?>
 
         <?php if ($modeEdit && $recordDitemukan): ?>
