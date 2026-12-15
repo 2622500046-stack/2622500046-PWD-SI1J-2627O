@@ -348,16 +348,14 @@ $jumlahKontak = count($dataKontak);
             <p class="form-feedback-success"><?= bersihkan($statusValidasi); ?></p>
         <?php endif; ?>
 
-        <?php if ($modeEdit): ?>
-            <div class="edit-mode-notice">
-                <strong>Mode Edit - P13</strong>
-                <?php if ($pesanEdit !== ""): ?>
-                    <p><?= bersihkan($pesanEdit); ?></p>
-                <?php endif; ?>
-                <?php if ($recordDitemukan): ?>
-                    <p>Formulir menampilkan data lama. Penyimpanan perubahan akan diterapkan pada P14.</p>
-                <?php endif; ?>
-            </div>
+        <?php if ($modeEdit && $recordDitemukan): ?>
+        <button type="submit">Simpan Perubahan</button>
+        <a href="index.php#contact">Batal</a>
+        <?php elseif (!$modeEdit): ?>
+        <button type="submit">Kirim</button>
+        <button type="reset">Batal</button>
+        <?php endif; ?>
+        </div>
         <?php endif; ?>
 
         <h3 class="form-title"><?= $modeEdit ? "Formulir Edit Data Kontak" : "Formulir Tambah Data Kontak"; ?></h3>
