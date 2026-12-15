@@ -344,3 +344,14 @@ pesan, minat, program studi, dan pesan.
 **Catatan hasil pemeriksaan:**
 [Tuliskan hasil pemeriksaan aktual terhadap kondisi redirect.]
 **Status:** [Selesai/Belum selesai]
+## H.4 Penampilan Flash Message
+- Variabel pesan kesalahan: `$errors`
+- Variabel pesan keberhasilan: `$statusValidasi`
+- Tampilan pesan kesalahan: `form - feedback - error`
+- Tampilan pesan keberhasilan: `form - feedback - success`
+- Fungsi penanganan keluaran: `bersihkan()`
+**Hasil pemeriksaan aktual:**
+- Pesan kesalahan: [Tersedia/Belum tersedia]
+- Pesan keberhasilan: [Tersedia/Belum tersedia]
+- Posisi pesan: [Sebelum formulir/Salah posisi]
+**Status:** [Selesai/Belum selesai]
