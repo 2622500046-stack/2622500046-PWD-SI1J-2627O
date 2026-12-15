@@ -61,7 +61,18 @@ if (isset($_GET["id"])) {
 // =====================================================
 // P12: PROSES, NORMALISASI, DAN VALIDASI FORM POST
 // =====================================================
+$errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // P14
+    $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+    $idUpdate = null;
+    // P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
+    if (!in_array($aksiForm, ["tambah", "update"], true)) {
+     $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
+     $_SESSION["blokir_form"] = true;
+     header("Location: index.php#contact");
+     exit;
+    }
     $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
     $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
     $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
