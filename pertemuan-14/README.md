@@ -290,3 +290,13 @@ pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:**
 [Tuliskan hasil pemeriksaan jumlah placeholder, urutan variabel, dan tipe parameter.]
 **Status:** [Selesai/Belum selesai]
+## G.5 Eksekusi Kueri UPDATE
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan struktur eksekusi dan penanganan hasil UPDATE.]
+**Status:** [Selesai/Belum selesai]
