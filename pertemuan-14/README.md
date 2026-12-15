@@ -250,3 +250,17 @@ pesan, minat, program studi, dan pesan.
 **Status:** [Selesai/Belum selesai]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+## G.1 Pemeriksaan Keberadaan Record
+- Berkas: `index.php`
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_nim`
+- Kondisi pencarian: `WHERE id = ?`
+- Variabel statement: `$stmtCek`
+- Variabel hasil pemeriksaan: `$recordAda'
+- Parameter: `$idUpdate'
+- Tipe parameter: `i`
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kode SELECT dan pengikatan primary key.]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
