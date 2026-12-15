@@ -215,3 +215,10 @@ formulir.]
 **Status:** [Selesai/Belum selesai]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+## F.3 Validasi Data Masukan
+Validasi sisi peladen telah disesuaikan untuk memeriksa nama, email, semester, tanggal, jenis
+pesan, minat, program studi, dan pesan.
+**Hasil pemeriksaan aktual:**
+- Nama: [Sesuai/Belum sesuai]
+- Email: [Sesuai/Belum sesuai]
+- Semester: [Sesuai/Belum sesuai]
