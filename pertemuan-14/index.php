@@ -59,7 +59,7 @@ if (isset($_GET["id"])) {
 }
 
 // =====================================================
-// P12: PROSES, NORMALISASI, DAN VALIDASI FORM POST
+// P12/P14: Memproses formulir tambah dan edit.
 // =====================================================
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -85,15 +85,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
      exit;
      }
      }
-    // Mengambil data teks dari formulir.
-    $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
-    $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
-    $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
-    $tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
-    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
-    $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
-    $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
-
+    // Kode pengambilan dan pemrosesan data formulir dilanjutkan pada bagian F.
+}
+   
     // Checkbox harus berupa array dan hanya menerima HTML/CSS.
     $minatInput = $_POST["minat"] ?? [];
     $minatValid = [];

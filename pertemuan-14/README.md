@@ -179,3 +179,16 @@ formulir.]
 **Hasil pemeriksaan aktual:**
 [Tuliskan hasil pemeriksaan kode dan posisi validasi primary key.]
 **Status:** [Selesai/Belum selesai]
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+**Hasil pemeriksaan kode:**
+- Aksi formulir tidak valid: [Ditangani/Belum ditangani]
+- Primary key tidak valid: [Ditangani/Belum ditangani]
+- Pesan kesalahan disimpan melalui session: [Ya/Tidak]
+- Redirect dilakukan: [Ya/Tidak]
+- Pemrosesan dihentikan menggunakan `exit`: [Ya/Tidak]
+- Urutan pemeriksaan: [Sesuai/Belum sesuai]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual terhadap struktur blok POST.]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
