@@ -139,10 +139,14 @@ $oldInput = [
 ];
 
     if (count($errors) > 0) {
-        $_SESSION["form_errors"] = $errors;
-        $_SESSION["old_input"] = $oldInput;
-        unset($_SESSION["status_validasi"]);
+    $_SESSION["form_errors"] = $errors;
+    $_SESSION["old_input"] = $oldInput;
+    unset($_SESSION["status_validasi"]);
+    } elseif ($aksiForm === "update") {
+    // Proses UPDATE dikembangkan pada bagian G.
     } else {
+    // Proses CREATE tetap dipertahankan
+    }
         // Normalisasi pilihan checkbox menjadi satu teks.
         $minat = implode(", ", $minatValid);
 
