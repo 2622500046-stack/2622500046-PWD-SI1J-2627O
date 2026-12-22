@@ -94,3 +94,9 @@ CRUD.
 - Lokasi: Pemeriksaan daftar aksi formulir POST.
 - Aksi yang diizinkan: `tambah`, `update`, dan `hapus`.
 - Status: Selesai.
+### D.2 Validasi Primary Key DELETE
+- Berkas: `index.php`
+- Variabel: `$idInput` dan `$idHapus`.
+- Validasi: `FILTER_VALIDATE_INT` dengan minimum `1`.
+- Status: Kode validasi telah ditambahkan.
+- Pengujian fungsional: Dilakukan pada tahap G.
