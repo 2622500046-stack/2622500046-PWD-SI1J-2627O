@@ -78,7 +78,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
     unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
     } else {
-    // Proses DELETE ditambahkan pada bagian E.
+    $sqlDelete = "DELETE FROM tbl_kontak_nim WHERE id = ?";
+    $stmtDelete = mysqli_prepare($koneksi, $sqlDelete);
+    if (!$stmtDelete) {
+    $_SESSION["form_errors"] = ["Kueri DELETE gagal disiapkan."];
+    unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+    } else {
+    mysqli_stmt_bind_param($stmtDelete, "i", $idHapus);
+    if (mysqli_stmt_execute($stmtDelete)) {}
+    if (mysqli_stmt_affected_rows($stmtDelete) === 1) {
+    $_SESSION["status_validasi"] = "Data berhasil dihapus.";
+    unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+    } else {
+    $_SESSION["form_errors"] = ["Data tidak ditemukan atau tidak ada data yang dihapus."];
+    unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+    }
+    } else {
+    $_SESSION["form_errors"] = ["Penghapusan data gagal dijalankan."];
+    unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+    }
+    mysqli_stmt_close($stmtDelete);
     }
 
     header("Location: index.php#contact");
