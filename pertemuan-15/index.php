@@ -571,7 +571,23 @@ $jumlahKontak = count($dataKontak);
             <h3>Data Kontak dari Basis Data</h3>
             <p class="jumlah-data">Jumlah Data Kontak: <?= bersihkan($jumlahKontak); ?></p>
             <?php if ($jumlahKontak > 0): ?>
-                <?php foreach ($dataKontak as $data): ?>
+            <!-- Perulangan foreach untuk menampilkan data kontak. -->
+                
+            <?php foreach ($dataKontak as $data): ?>
+            <section>
+            <!-- P13/P15-->
+            <div class="aksi-data">
+            <a class="btn-edit" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a>
+            <form action="index.php" method="post"
+            onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');') ">
+            <input type="hidden" name="aksi" value="hapus" />
+            <input type="hidden" name="id" value="<?= bersihkan($data["id"]); ?>" />
+            <button class="btn-delete" type="submit">Delete</button>
+        </form>
+    </div>
+            <!-- Data kontak ditampilkan di sini -->    
+
+
                     <section class="kontak-item">
                         <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
                         <p><a class="edit-link" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
