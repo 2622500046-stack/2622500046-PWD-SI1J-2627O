@@ -303,9 +303,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
-// H/I: Mengambil flash message dan old input setelah redirect.
-$errors = $_SESSION["form_errors"] ?? [];
-$statusValidasi = $_SESSION["status_validasi"] ?? "";
+// Menghapus data sementara agar hanya ditampilkan satu kali.
+unset($_SESSION["form_errors"]);
+unset($_SESSION["status_validasi"]);
 $oldInput = $_SESSION["old_input"] ?? [];
 $hasOldInput = isset($_SESSION["old_input"]);
 $blokirForm = $_SESSION["blokir_form"] ?? false;
